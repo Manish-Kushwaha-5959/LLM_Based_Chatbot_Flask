@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your RIASEC Results</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen p-6 flex justify-center">
+
+<div class="max-w-4xl w-full bg-white shadow-lg rounded-2xl p-10 border border-gray-100">
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">
+        Your RIASEC Assessment Results
+    </h1>
+    <p class="text-gray-600 text-center mb-10">
+        Here’s your personality profile and the careers that best match your strengths.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10">
+
+        <!-- Chart Section -->
+        <div class="bg-gray-50 rounded-xl p-6 shadow-inner border border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4 text-center">
+                RIASEC Radar Chart (0–100%)
+            </h2>
+            <canvas id="riasecChart"></canvas>
+        </div>
+
+        <!-- Scores Section -->
+        <div class="bg-gray-50 rounded-xl p-6 shadow-inner border border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4 text-center">
+                Your Score Breakdown
+            </h2>
+
+            <div class="space-y-3">
+                {% set full_names = {
+                    "R": "Realistic",
+                    "I": "Investigative",
+                    "A": "Artistic",
+                    "S": "Social",
+                    "E": "Enterprising",
+                    "C": "Conventional"
+                } %}
+                
+                {% for trait, value in scores.items() %}
+                <div class="flex justify-between bg-white px-4 py-2 rounded-lg shadow-sm border">
+                    <span class="font-medium text-gray-700">{{ full_names[trait] }} ({{ trait }})</span>
+                    <span class="text-indigo-600 font-semibold">{{ "%.0f"|format(value * 100) }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Recommendations -->
+    <div class="mt-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            Recommended Career Paths
+        </h2>
+
+        <div class="space-y-6">
+            {% for rec in recommendations %}
+            <div class="p-6 bg-white border shadow-md rounded-xl hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold text-indigo-700 mb-2">
+                    {{ rec["career"] }}
+                </h3>
+                <p class="text-gray-600 leading-relaxed">
+                    {{ rec["reason"] }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-center mt-10">
+        <a href="/" 
+           class="px-8 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition">
+            Take Quiz Again
+        </a>
+    </div>
+
+</div>
+
+<!-- Chart Script -->
+<script>
+    const ctx = document.getElementById("riasecChart").getContext("2d");
+
+    const data = {
+        labels: [
+            "Realistic (R)",
+            "Investigative (I)",
+            "Artistic (A)",
+            "Social (S)",
+            "Enterprising (E)",
+            "Conventional (C)"
+        ],
+        datasets: [{
+            label: "RIASEC Scores (%)",
+            data: [
+                {{ scores["R"] * 100 }},
+                {{ scores["I"] * 100 }},
+                {{ scores["A"] * 100 }},
+                {{ scores["S"] * 100 }},
+                {{ scores["E"] * 100 }},
+                {{ scores["C"] * 100 }}
+            ],
+            fill: true,
+            borderWidth: 2,
+            tension: 0.2
+        }]
+    };
+
+    const riasecChart = new Chart(ctx, {
+        type: "radar",
+        data: data,
+        options: {
+            scales: {
+                r: {
+                    min: 0,
+                    max: 100,
+                    ticks: { showLabelBackdrop: false },
+                    grid: { color: "#ddd" },
+                    angleLines: { color: "#ccc" },
+                    pointLabels: {
+                        font: { size: 12 }
+                    }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

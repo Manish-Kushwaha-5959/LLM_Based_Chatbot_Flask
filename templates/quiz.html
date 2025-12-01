@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RIASEC Quiz</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>{{ question.question }}</h2>
+
+    <form method="POST">
+        <input type="hidden" name="qid" value="{{ question.id }}">
+        <input type="hidden" name="trait" value="{{ question.trait }}">
+
+        <div class="rating-group">
+            {% for i in range(1,6) %}
+            <label>
+                <input type="radio" name="rating" value="{{ i }}" required>
+                {{ i }}
+            </label>
+            {% endfor %}
+        </div>
+
+        <button class="btn">Next</button>
+    </form>
+</div>
+</body>
+</html>

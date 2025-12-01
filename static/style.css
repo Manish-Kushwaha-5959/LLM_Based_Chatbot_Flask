@@ -1,0 +1,40 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+.container {
+    width: 60%;
+    background: white;
+    padding: 30px;
+    margin: 40px auto;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #d0d0d0;
+}
+.center { text-align: center; }
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #4d63ff;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.rating-group label {
+    margin: 10px;
+    font-size: 20px;
+}
+
+.card-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+.card {
+    flex: 1;
+    background: #eef1ff;
+    padding: 15px;
+    border-radius: 8px;
+}

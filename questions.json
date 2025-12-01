@@ -1,0 +1,31 @@
+[
+  {"id": 1, "trait": "R", "question": "I enjoy working with tools, machines, or physical materials."},
+  {"id": 2, "trait": "R", "question": "I like fixing mechanical things."},
+  {"id": 3, "trait": "R", "question": "I prefer outdoor or hands-on activities."},
+  {"id": 4, "trait": "R", "question": "I enjoy building or assembling things."},
+
+  {"id": 5, "trait": "I", "question": "I enjoy solving complex problems."},
+  {"id": 6, "trait": "I", "question": "I like analyzing data or patterns."},
+  {"id": 7, "trait": "I", "question": "I enjoy doing research-based tasks."},
+  {"id": 8, "trait": "I", "question": "I prefer logical reasoning tasks."},
+
+  {"id": 9, "trait": "A", "question": "I enjoy creative activities like drawing or writing."},
+  {"id": 10, "trait": "A", "question": "I like expressing myself through art or design."},
+  {"id": 11, "trait": "A", "question": "I enjoy thinking outside the box."},
+  {"id": 12, "trait": "A", "question": "I prefer imaginative tasks."},
+
+  {"id": 13, "trait": "S", "question": "I enjoy helping people learn or solve problems."},
+  {"id": 14, "trait": "S", "question": "I like volunteering or supporting others."},
+  {"id": 15, "trait": "S", "question": "I am comfortable interacting with many people."},
+  {"id": 16, "trait": "S", "question": "I value empathy and communication."},
+
+  {"id": 17, "trait": "E", "question": "I enjoy leading or managing teams."},
+  {"id": 18, "trait": "E", "question": "I like persuading people or presenting ideas."},
+  {"id": 19, "trait": "E", "question": "I prefer taking initiative."},
+  {"id": 20, "trait": "E", "question": "I am motivated by targets and business goals."},
+
+  {"id": 21, "trait": "C", "question": "I enjoy organizing or structuring information."},
+  {"id": 22, "trait": "C", "question": "I prefer tasks that follow rules or procedures."},
+  {"id": 23, "trait": "C", "question": "I like working with numbers or detailed data."},
+  {"id": 24, "trait": "C", "question": "I enjoy planning and creating systems."}
+]
